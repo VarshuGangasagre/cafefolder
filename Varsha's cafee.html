@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Varsha's Caffee Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff7e6;
+            text-align: center;
+        }
+        h1 {
+            background-color: #ff9933;
+            color: white;
+            padding: 15px;
+            margin: 0;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 50%;
+            background-color: white;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #ffcc66;
+        }
+        tr:hover {
+            background-color: #ffe0b3;
+        }
+        button {
+            padding: 6px 10px;
+            background-color: #ff9933;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #e68a00;
+        }
+        #message {
+            margin: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>☕ Varsha's Caffee Menu 🍕</h1>
+
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Price (Rs)</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td>Pizza</td>
+            <td>100</td>
+            <td><button onclick="addToOrder('Pizza', 100)">Add</button></td>
+        </tr>
+        <tr>
+            <td>Pasta</td>
+            <td>70</td>
+            <td><button onclick="addToOrder('Pasta', 70)">Add</button></td>
+        </tr>
+        <tr>
+            <td>Burger</td>
+            <td>60</td>
+            <td><button onclick="addToOrder('Burger', 60)">Add</button></td>
+        </tr>
+        <tr>
+            <td>Salad</td>
+            <td>60</td>
+            <td><button onclick="addToOrder('Salad', 60)">Add</button></td>
+        </tr>
+        <tr>
+            <td>Coffee</td>
+            <td>70</td>
+            <td><button onclick="addToOrder('Coffee', 70)">Add</button></td>
+        </tr>
+    </table>
+
+    <p id="message">Click an item to add it to your order.</p>
+    <h3>Total Amount: Rs <span id="total">0</span></h3>
+    <button onclick="finishOrder()">Finish Order</button>
+
+    <script>
+        let total = 0;
+
+        function addToOrder(item, price) {
+            total += price;
+            document.getElementById("total").innerText = total;
+            document.getElementById("message").innerText = 
+                `Your item ${item} has been added to your order.`;
+        }
+
+        function finishOrder() {
+            alert(`The total amount to pay is Rs ${total}. Thank you for visiting Varsha's Caffee!`);
+            total = 0; // reset order
+            document.getElementById("total").innerText = total;
+            document.getElementById("message").innerText = "Click an item to add it to your order.";
+        }
+    </script>
+
+</body>
+</html>
